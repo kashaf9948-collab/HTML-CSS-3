@@ -1,0 +1,137 @@
+/* --- Global Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fdfdfd;
+    display: flex;
+    justify-content: center; /* Horizontally center */
+    align-items: center;     /* Vertically center */
+    min-height: 100vh;       /* Poori screen ki height */
+}
+
+.faq-section {
+    width: 100%;
+    padding: 50px 20px;
+}
+
+/* Isko center karne ke liye max-width aur margin auto zaroori hai */
+.faq-container {
+    max-width: 800px; /* Width thodi kam rakhi hai taake center mein acha lage */
+    width: 100%;
+    margin: 0 auto;   /* Magic line: Left aur Right se barabar jagah chorega */
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+}
+
+/* FAQ content area */
+.faq-left {
+    width: 100%;
+}
+
+.faq-heading {
+    font-size: 2.5rem; /* Thodi bari heading */
+    font-weight: 800;
+    color: #333;
+    margin-bottom: 40px;
+    text-align: center; /* Heading ko center kiya */
+}
+
+.search-wrapper {
+    position: relative;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+#faq-search {
+    width: 100%;
+    padding: 18px 25px;
+    padding-right: 60px;
+    border: 2px solid #e0e0e0;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    color: #666;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Thora sa shadow depth ke liye */
+}
+
+#faq-search:focus {
+    border-color: #007bff; /* Focus par blue color */
+    box-shadow: 0 4px 15px rgba(0,123,255,0.1);
+}
+
+.search-icon {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    color: #aaa;
+}
+
+.faq-list {
+    width: 100%;
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 15px;
+    padding: 10px 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.faq-item {
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.faq-item:last-child {
+    border-bottom: none;
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 0;
+    text-align: left;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #444;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    outline: none;
+}
+
+.faq-icon {
+    font-size: 1.5rem;
+    color: #007bff; /* Plus/Minus ka color blue */
+    transition: transform 0.3s;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.faq-answer p {
+    padding: 0 0 20px;
+    color: #666;
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+/* --- Active State --- */
+.faq-item.active .faq-answer {
+    max-height: 500px; /* Lamba answer bhi support karega */
+}
+
+.faq-item.active .faq-question {
+    color: #000;
+}
